@@ -11,9 +11,9 @@ $ErrorActionPreference='Stop'
 function ConvertFrom-DiskSpdOutput {
  param([string[]]$Lines)
  $totalLine=$Lines|Where-Object{$_ -match '^\s*total:\s+\d+'}|Select-Object -Last 1
- if(-not $totalLine -or $totalLine -notmatch '^\s*total:\s+(\d+)\s+(\d+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)'){throw 'DiskSpd output did not contain a recognizable Total IO row.'}
+ if(-not $totalLine -or $totalLine -notmatch '^\s*total:\s+(\d+)\s*\|\s*(\d+)\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)'){throw 'DiskSpd output did not contain a recognizable Total IO row.'}
  $r=[ordered]@{Bytes=[int64]$Matches[1];Iops=[double]$Matches[4];MiBPerSec=[double]$Matches[3];AverageLatencyMs=[double]$Matches[5];P50Ms=$null;P95Ms=$null;P99Ms=$null;P999Ms=$null;MaxLatencyMs=$null}
- foreach($line in $Lines){if($line -match '^\s*(50th|95th|99th|3-nines|max)\s+N/A\s+([\d.]+)'){$v=[double]$Matches[2];switch($Matches[1]){'50th'{$r.P50Ms=$v}'95th'{$r.P95Ms=$v}'99th'{$r.P99Ms=$v}'3-nines'{$r.P999Ms=$v}'max'{$r.MaxLatencyMs=$v}}}}
+ foreach($line in $Lines){if($line -match '^\s*(50th|95th|99th|3-nines|max)\s*\|\s*N/A\s*\|\s*([\d.]+)'){$v=[double]$Matches[2];switch($Matches[1]){'50th'{$r.P50Ms=$v}'95th'{$r.P95Ms=$v}'99th'{$r.P99Ms=$v}'3-nines'{$r.P999Ms=$v}'max'{$r.MaxLatencyMs=$v}}}}
  [pscustomobject]$r
 }
 if($SelfTest){
