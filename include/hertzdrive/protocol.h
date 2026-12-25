@@ -6,6 +6,8 @@
 #include <Windows.h>
 #endif
 
+#include <winioctl.h>
+
 #define HERTZDRIVE_PROTOCOL_VERSION 1u
 #define HERTZDRIVE_DRIVER_VERSION_MAJOR 0u
 #define HERTZDRIVE_DRIVER_VERSION_MINOR 1u
