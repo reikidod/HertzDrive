@@ -29,7 +29,20 @@ std::wstring MakeJson(const std::vector<DiskInfo>& disks) {
   json += L"      \"alignment_mask\": " + std::to_wstring(d.alignmentMask) + L",\n";
   json += L"      \"device_query_error\": " + std::to_wstring(d.deviceQueryError) + L",\n";
   json += L"      \"adapter_query_error\": " + std::to_wstring(d.adapterQueryError) + L",\n";
-  json += L"      \"capacity_query_error\": " + std::to_wstring(d.capacityQueryError) + L"\n";
+  json += L"      \"capacity_query_error\": " + std::to_wstring(d.capacityQueryError) + L",\n";
+  json += L"      \"pnp_available\": " + std::wstring(d.pnpAvailable ? L"true" : L"false") + L",\n";
+  json += L"      \"device_instance_id\": \"" + JsonEscape(d.deviceInstanceId) + L"\",\n";
+  json += L"      \"device_description\": \"" + JsonEscape(d.deviceDescription) + L"\",\n";
+  json += L"      \"driver_service\": \"" + JsonEscape(d.driverService) + L"\",\n";
+  json += L"      \"driver_key\": \"" + JsonEscape(d.driverKey) + L"\",\n";
+  json += L"      \"manufacturer\": \"" + JsonEscape(d.manufacturer) + L"\",\n";
+  json += L"      \"enumerator\": \"" + JsonEscape(d.enumerator) + L"\",\n";
+  json += L"      \"parent_instance_ids\": [";
+  for (size_t p = 0; p < d.parentInstanceIds.size(); ++p) {
+   if (p) json += L", ";
+   json += L"\"" + JsonEscape(d.parentInstanceIds[p]) + L"\"";
+  }
+  json += L"]\n";
   json += L"    }";
   if (i + 1 < disks.size()) json += L",";
  }
