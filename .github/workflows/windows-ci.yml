@@ -24,7 +24,7 @@ jobs:
         run: .\build\Release\hertzdrive-analyzer.exe --help
       - name: Benchmark parser self-test
         shell: pwsh
-        run: .\\scripts\\Invoke-HertzDriveBenchmark.ps1 -SelfTest
+        run: .\scripts\Invoke-HertzDriveBenchmark.ps1 -SelfTest
       - name: JSON inventory smoke test
         shell: pwsh
         run: |
