@@ -4,6 +4,7 @@
 #include <Windows.h>
 #include <cfgmgr32.h>
 #include <setupapi.h>
+#include <winioctl.h>
 #include <ntddstor.h>
 #include <vector>
 #include <string>
