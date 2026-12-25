@@ -1,9 +1,12 @@
 [CmdletBinding()]
 param(
- [ValidateSet('Quick','Full')][string]$Mode='Quick',
-  [ValidatePattern('^[A-Za-z] [string]$DiskSpdPath,
- [string]$TestFile,[string]$ReportsRoot=(Join-Path $PSScriptRoot '..\Reports'),
- [switch]$AllowWrites,[switch]$SelfTest
+    [ValidateSet('Quick','Full')][string]$Mode = 'Quick',
+    [ValidatePattern('^[A-Za-z]$')][string]$DriveLetter,
+    [string]$DiskSpdPath,
+    [string]$TestFile,
+    [string]$ReportsRoot = (Join-Path $PSScriptRoot '..\Reports'),
+    [switch]$AllowWrites,
+    [switch]$SelfTest
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
