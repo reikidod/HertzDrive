@@ -12,6 +12,8 @@
 #pragma comment(lib, "cfgmgr32.lib")
 
 namespace {
+constexpr GUID kDiskInterfaceGuid{ 0x53f56307, 0xb6bf, 0x11d0, { 0x94, 0xf2, 0x00, 0xa0, 0xc9, 0x1e, 0xfb, 0x8b } };
+
 std::wstring ReadDeviceProperty(HDEVINFO set, SP_DEVINFO_DATA& device, DWORD property) {
     DWORD type = 0;
     DWORD required = 0;
@@ -50,14 +52,14 @@ void CollectAncestors(DEVINST node, std::vector<std::wstring>& result) {
 }
 
 void EnrichDiskPnpTopology(std::vector<DiskInfo>& disks) {
-    const HDEVINFO set = SetupDiGetClassDevsW(&GUID_DEVINTERFACE_DISK, nullptr, nullptr,
+    const HDEVINFO set = SetupDiGetClassDevsW(&kDiskInterfaceGuid, nullptr, nullptr,
                                                DIGCF_PRESENT | DIGCF_DEVICEINTERFACE);
     if (set == INVALID_HANDLE_VALUE) return;
 
     for (DWORD member = 0;; ++member) {
         SP_DEVICE_INTERFACE_DATA interfaceData{};
         interfaceData.cbSize = sizeof(interfaceData);
-        if (!SetupDiEnumDeviceInterfaces(set, nullptr, &GUID_DEVINTERFACE_DISK, member, &interfaceData)) {
+        if (!SetupDiEnumDeviceInterfaces(set, nullptr, &kDiskInterfaceGuid, member, &interfaceData)) {
             if (GetLastError() == ERROR_NO_MORE_ITEMS) break;
             continue;
         }
