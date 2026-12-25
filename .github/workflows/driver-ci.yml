@@ -1,0 +1,61 @@
+name: HertzDrive KMDF Driver CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "driver/**"
+      - "src/driver/**"
+      - "include/hertzdrive/**"
+      - ".github/workflows/driver-ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "driver/**"
+      - "src/driver/**"
+      - "include/hertzdrive/**"
+      - ".github/workflows/driver-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-kmdf:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Windows Driver Kit
+        shell: pwsh
+        run: |
+          winget install --id Microsoft.WindowsWDK.10.0.28000 --exact --silent --accept-package-agreements --accept-source-agreements
+          if ($LASTEXITCODE -ne 0) { throw "WDK installation failed: $LASTEXITCODE" }
+
+      - name: Locate MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build KMDF driver
+        shell: pwsh
+        run: |
+          msbuild .\driver\HertzDrive.vcxproj /m /p:Configuration=Release /p:Platform=x64 /p:WindowsTargetPlatformVersion=10.0.28000.0
+          if ($LASTEXITCODE -ne 0) { throw "KMDF build failed: $LASTEXITCODE" }
+
+      - name: Verify driver output
+        shell: pwsh
+        run: |
+          $driver = Get-ChildItem . -Filter HertzDrive.sys -Recurse | Select-Object -First 1
+          if (-not $driver) { throw "HertzDrive.sys was not produced." }
+          Write-Host "Built driver: $($driver.FullName)"
+          Get-Item $driver.FullName | Select-Object FullName, Length, LastWriteTime
+
+      - name: Upload unsigned test driver package
+        uses: actions/upload-artifact@v4
+        with:
+          name: HertzDrive-KMDF-x64-unsigned
+          path: |
+            bin/x64/Release/HertzDrive.sys
+            driver/HertzDrive.inf
+          if-no-files-found: error
+          retention-days: 14
