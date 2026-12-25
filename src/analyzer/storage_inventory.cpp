@@ -4,6 +4,7 @@
 #include <ntdddisk.h>
 #include <ntddstor.h>
 #include <vector>
+#include <utility>
 
 namespace {
 constexpr unsigned int kMaxPhysicalDisks = 128;
