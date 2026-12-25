@@ -37,7 +37,7 @@ std::wstring AnsiToWide(const char* text, size_t length) {
  if (!text || length == 0) return {};
  const int needed = MultiByteToWideChar(CP_ACP, 0, text, static_cast<int>(length), nullptr, 0);
  if (needed <= 0) return {};
- std::wstring out(static_cast<size_t>(needed), L'\\0');
+ std::wstring out(static_cast<size_t>(needed), L'\0');
  MultiByteToWideChar(CP_ACP, 0, text, static_cast<int>(length), out.data(), needed);
  return out;
 }
@@ -47,7 +47,7 @@ std::wstring ReadDescriptorString(const STORAGE_DEVICE_DESCRIPTOR* desc, DWORD r
  const auto* start = reinterpret_cast<const char*>(desc) + offset;
  const size_t remaining = static_cast<size_t>(returned - offset);
  size_t length = 0;
- while (length < remaining && start[length] != '\\0') ++length;
+ while (length < remaining && start[length] != '\0') ++length;
  if (length == remaining) return {};
  return AnsiToWide(start, length);
 }
@@ -148,7 +148,7 @@ std::string ToUtf8(const std::wstring& value) {
  if (value.empty()) return {};
  const int size = WideCharToMultiByte(CP_UTF8, 0, value.data(), static_cast<int>(value.size()), nullptr, 0, nullptr, nullptr);
  if (size <= 0) return {};
- std::string result(static_cast<size_t>(size), '\\0');
+ std::string result(static_cast<size_t>(size), '\0');
  WideCharToMultiByte(CP_UTF8, 0, value.data(), static_cast<int>(value.size()), result.data(), size, nullptr, nullptr);
  return result;
 }
