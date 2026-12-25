@@ -22,6 +22,9 @@ jobs:
         run: cmake --build build --config Release --parallel
       - name: CLI help smoke test
         run: .\build\Release\hertzdrive-analyzer.exe --help
+      - name: Benchmark parser self-test
+        shell: pwsh
+        run: .\\scripts\\Invoke-HertzDriveBenchmark.ps1 -SelfTest
       - name: JSON inventory smoke test
         shell: pwsh
         run: |
