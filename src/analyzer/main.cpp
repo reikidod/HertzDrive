@@ -1,4 +1,5 @@
 #include "storage_inventory.h"
+#include "pnp_topology.h"
 #include <Windows.h>
 #include <fstream>
 #include <iostream>
@@ -44,7 +45,8 @@ int wmain(int argc, wchar_t** argv) {
   if (arg == L"--json" && i + 1 < argc) { outputPath = argv[++i]; continue; }
   PrintUsage(); return 2;
  }
- const auto disks = EnumeratePhysicalDisks();
+ auto disks = EnumeratePhysicalDisks();
+ EnrichDiskPnpTopology(disks);
  const auto json = MakeJson(disks);
  if (outputPath.empty()) std::wcout << json;
  else {
