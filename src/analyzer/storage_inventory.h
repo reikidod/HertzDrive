@@ -9,6 +9,9 @@ struct DiskInfo {
  bool removable{}, deviceDescriptorAvailable{}, adapterDescriptorAvailable{};
  unsigned int maxTransferLength{}, maxPhysicalPages{}, alignmentMask{};
  unsigned long deviceQueryError{}, adapterQueryError{}, capacityQueryError{};
+ bool pnpAvailable{};
+ std::wstring deviceInstanceId, deviceDescription, driverService, driverKey, manufacturer, enumerator;
+ std::vector<std::wstring> parentInstanceIds;
 };
 std::vector<DiskInfo> EnumeratePhysicalDisks();
 std::wstring JsonEscape(const std::wstring& value);
