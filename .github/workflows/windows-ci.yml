@@ -21,13 +21,13 @@ jobs:
       - name: Build
         run: cmake --build build --config Release --parallel
       - name: CLI help smoke test
-        run: .\\build\\Release\\hertzdrive-analyzer.exe --help
+        run: .\build\Release\hertzdrive-analyzer.exe --help
       - name: JSON inventory smoke test
         shell: pwsh
         run: |
-          .\\build\\Release\\hertzdrive-analyzer.exe --json hertzdrive-report.json
+          .\build\Release\hertzdrive-analyzer.exe --json hertzdrive-report.json
           if ($LASTEXITCODE -ne 0) { throw "Analyzer returned exit code $LASTEXITCODE" }
-          $report = Get-Content .\\hertzdrive-report.json -Raw | ConvertFrom-Json
+          $report = Get-Content .\hertzdrive-report.json -Raw | ConvertFrom-Json
           if ($report.product -ne "HertzDrive") { throw "Unexpected report product" }
           if ($report.mode -ne "read-only") { throw "Report is not marked read-only" }
           if ($null -eq $report.disks) { throw "Missing disks array" }
