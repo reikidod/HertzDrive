@@ -29,7 +29,7 @@ $volume=Get-Volume -DriveLetter $letter -ErrorAction Stop
 $partition=Get-Partition -DriveLetter $letter -ErrorAction Stop
 $osLetter=(Get-CimInstance Win32_OperatingSystem).SystemDrive.TrimEnd(':').ToUpperInvariant()
 if($letter -eq $osLetter -or $partition.IsBoot -or $partition.IsSystem){throw "Refusing to benchmark the Windows/boot/system volume ($($letter):)."}
-if($volume.DriveType -ne 'Fixed'){throw 'Only fixed local volumes are supported.'}
+if($volume.DriveType -notin @('Fixed',3)){throw 'Only fixed local volumes are supported.'}
 if($Mode -eq 'Full' -and !$AllowWrites){throw 'Full mode writes to the selected SSD. Re-run with -AllowWrites after reviewing the safety warning.'}
 if([string]::IsNullOrWhiteSpace($TestFile)){$TestFile=Join-Path (Join-Path "$($letter):\" 'HertzDriveTest') 'benchmark.dat'}
 $testDir=Split-Path -Parent $TestFile
