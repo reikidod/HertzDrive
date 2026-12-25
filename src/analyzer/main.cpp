@@ -70,5 +70,5 @@ int wmain(int argc, wchar_t** argv) {
   if (!file.good()) { std::wcerr << L"Failed writing JSON report.\n"; return 4; }
   std::wcout << L"Report saved: " << outputPath << L"\n";
  }
- return disks.empty() ? 1 : 0;
+ return 0;
 }
